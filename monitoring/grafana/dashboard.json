@@ -1,0 +1,107 @@
+{
+  "title": "investment-decision-engine — SLO dashboard",
+  "uid": "investment-decision-engine",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-1h", "to": "now" },
+  "templating": { "list": [] },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Request rate (RPS) by path",
+      "type": "timeseries",
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        { "expr": "sum(rate(http_requests_total{service=\"investment-decision-engine\"}[1m])) by (path)", "legendFormat": "{{path}}" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "/decide latency p50 / p95 / p99 (ms) — SLO p99 < 100ms",
+      "type": "timeseries",
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        { "expr": "1000 * histogram_quantile(0.50, sum(rate(http_request_duration_seconds_bucket{path=\"/decide\"}[5m])) by (le))", "legendFormat": "p50" },
+        { "expr": "1000 * histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{path=\"/decide\"}[5m])) by (le))", "legendFormat": "p95" },
+        { "expr": "1000 * histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket{path=\"/decide\"}[5m])) by (le))", "legendFormat": "p99" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green", "value": null },
+            { "color": "red",   "value": 100 }
+          ]}
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "/decide error rate (5xx / total) — SLO < 0.05%",
+      "type": "timeseries",
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 6 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        { "expr": "sum(rate(http_requests_total{path=\"/decide\",status=~\"5..\"}[5m])) / sum(rate(http_requests_total{path=\"/decide\"}[5m]))", "legendFormat": "5xx rate" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green", "value": null },
+            { "color": "red",   "value": 0.0005 }
+          ]}
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Saturation (CPU cores / RSS MB)",
+      "type": "timeseries",
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 6 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        { "expr": "rate(process_cpu_seconds_total{service=\"investment-decision-engine\"}[1m])", "legendFormat": "cpu cores" },
+        { "expr": "process_resident_memory_bytes{service=\"investment-decision-engine\"} / 1024 / 1024", "legendFormat": "rss MB" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Decision throughput — /decide RPS",
+      "type": "timeseries",
+      "gridPos": { "h": 6, "w": 12, "x": 0, "y": 12 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        { "expr": "sum(rate(http_requests_total{path=\"/decide\"}[1m]))", "legendFormat": "/decide rps" }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Audit lag — events served by /admin/decision_events RPS",
+      "type": "timeseries",
+      "gridPos": { "h": 6, "w": 12, "x": 12, "y": 12 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        { "expr": "sum(rate(http_requests_total{path=\"/admin/decision_events\"}[1m]))", "legendFormat": "/admin/decision_events rps" }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "SLO burn-rate (1h / 6h) for /decide availability (budget 0.0005)",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 24, "x": 0, "y": 18 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        {
+          "expr": "(sum(rate(http_requests_total{path=\"/decide\",status=~\"5..\"}[1h])) / sum(rate(http_requests_total{path=\"/decide\"}[1h]))) / 0.0005",
+          "legendFormat": "1h burn (×budget)"
+        },
+        {
+          "expr": "(sum(rate(http_requests_total{path=\"/decide\",status=~\"5..\"}[6h])) / sum(rate(http_requests_total{path=\"/decide\"}[6h]))) / 0.0005",
+          "legendFormat": "6h burn (×budget)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+category,criterion,weight,score,notes
+market,category_growth,10,5,Enterprise AI/ML platform market growing 35% YoY; every Fortune 500 company building ML ops capacity; Gartner Magic Quadrant placement confirms durable demand
+market,competitive_power,8,3,Strong product in model serving but Databricks and AWS SageMaker competing aggressively; differentiation is developer experience not lock-in; pricing power moderate
+company,revenue_quality,9,4,ARR at $180M with 130% net dollar retention; 85% recurring; some services revenue (~15%) drags quality but enterprise contracts are multi-year
+company,leadership_quality,10,4,CEO is second-time founder with prior exit; CTO is credible and respected by eng; CFO hired 8 months ago from public company; slight concern about VP Sales turnover (2 in 3 years)
+company,capital_efficiency,7,3,Burn multiple around 1.8x which is acceptable for Series D but not efficient; raised $200M at $2.1B valuation; 18 months runway at current burn
+role,scope_leverage,10,4,Role owns ML platform reliability which is the top customer escalation driver; directly tied to renewal risk and expansion deals; near the revenue bottleneck
+role,decision_rights,8,3,Will own technical roadmap for platform team (8 engineers) but headcount decisions go through VP Eng; budget authority limited to tooling ($200K); need to negotiate more autonomy
+role,promotion_path,9,3,Company has promoted 2 ICs to Staff in last year but no IC-to-Director transitions yet; Director path exists on paper but would need to build the case; manager says it is possible but not guaranteed
+people,manager_quality,10,4,VP Eng has strong reputation; direct reports speak highly of her advocacy during reorgs; she pushed back on unrealistic timelines publicly; one concern is she is stretched across 4 teams
+people,cross_functional_trust,8,3,Engineering-product relationship is functional but tense; sales engineering team is strong and collaborative; data science team operates somewhat independently which could create friction
+economics,equity_upside_realism,7,3,0.08% equity grant; at current $2.1B valuation and assuming 20% dilution to IPO at $5B that is roughly $2.4M pre-tax over 4 years; plausible but requires IPO in 2-3 years and strong execution
+economics,compensation_floor,6,4,Base $225K + $60K bonus is competitive with current big tech comp; even if equity goes to zero the cash floor is livable and not a major sacrifice
+fit,lifecycle_fit,10,4,Series D with 400 employees is a good match for building scalable systems and processes; past experience at Series B and large company means this stage plays to strengths in structured scaling
+fit,personal_energy_match,6,3,Problem space is genuinely interesting but on-call burden for platform reliability could drain energy; need to confirm on-call rotation and incident load before accepting
+optionality,exit_option_preservation,6,4,ML platform experience at a high-growth AI company is highly portable; even if company struggles the resume signal is strong; skills in model serving and MLOps are in top demand

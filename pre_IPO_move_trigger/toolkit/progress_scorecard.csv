@@ -1,0 +1,11 @@
+window,dimension,weight,score,notes
+30_days,relationship_map,8,0,Map your VP and skip-level (CTO) first; identify 3-5 peer leads in ML eng product and sales engineering; find out who the skeptics are early by asking your manager directly
+30_days,metric_understanding,9,0,Get access to the incident dashboard and SLA tracking system in week 1; understand baseline P0 incident rate and p99 latency; ask finance for the customer health score methodology
+30_days,friction_point_identified,7,0,Shadow on-call rotations in weeks 2-3 to find the highest-frequency pain points; talk to 3 customers through the sales engineering team; look for the one bottleneck that causes the most downstream damage
+60_days,visible_win,10,0,Target one specific reliability improvement that reduces P0 incidents measurably; ideal win is something that touches a top-10 customer and can be presented in a weekly business review; avoid boiling the ocean
+60_days,operating_point_of_view,8,0,Write a 2-page platform reliability strategy doc and share with VP Eng and CTO; include current state baseline target state and 3 bets for the next quarter; use this to align expectations and create accountability
+60_days,decision_rights_clarity,8,0,Publish a RACI or decision matrix for platform team scope; clarify boundaries with the data pipeline team and ML engineering explicitly; get VP Eng to endorse it in a team meeting
+90_days,system_built,10,0,Move from heroic firefighting to a repeatable incident prevention system; implement automated alerting and runbooks; measure whether P0 rate dropped by 40% or more
+90_days,executive_visibility,8,0,Present platform reliability progress at a quarterly business review or all-hands; share metrics not stories; ensure CTO and CEO see quantified impact on customer retention
+90_days,scope_expansion,9,0,If reliability targets are met propose expanding scope to model deployment pipeline or inference optimization; frame expansion as a natural extension not a power grab; let results speak first
+90_days,director_signal,10,0,By day 90 you should have evidence of cross-functional influence beyond your direct team; if VP Eng is not proactively discussing your growth trajectory initiate that conversation with data from your first 90 days

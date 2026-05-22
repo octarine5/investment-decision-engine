@@ -1,0 +1,42 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+  external_labels:
+    service: "investment-decision-engine"
+
+scrape_configs:
+  - job_name: "investment-decision-engine"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["investment-decision-engine:9001"]  # docker-compose service name
+        labels:
+          env: local
+
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+# Alert rules — paste under rule_files: ["alerts.yml"] when extracted.
+# Inlined here as a starter for the audit.
+#
+# groups:
+#   - name: slo
+#     rules:
+#       - alert: HighDecideP99Latency
+#         expr: 1000 * histogram_quantile(0.99,
+#                 sum(rate(http_request_duration_seconds_bucket{path="/decide"}[5m])) by (le)) > 100
+#         for: 10m
+#         labels: { severity: page }
+#         annotations: { summary: "/decide p99 > 100ms for 10m" }
+#       - alert: HighDecideErrorRate
+#         expr: |
+#           sum(rate(http_requests_total{path="/decide",status=~"5.."}[5m]))
+#             / sum(rate(http_requests_total{path="/decide"}[5m])) > 0.0005
+#         for: 5m
+#         labels: { severity: page }
+#         annotations: { summary: "/decide error rate > 0.05% for 5m" }
+#       - alert: SaturationCPU
+#         expr: avg(rate(process_cpu_seconds_total[1m])) > 0.85
+#         for: 10m
+#         labels: { severity: warn }
+#         annotations: { summary: "investment-decision-engine CPU > 85% for 10m" }

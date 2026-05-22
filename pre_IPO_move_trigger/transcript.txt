@@ -1,0 +1,177 @@
+ Alright, morning 101, so alright, it's a Friday morning.
+ Let's continue with our real time decision, making drills, I'm walking uphill while I'm
+ talking and today's topic, let me try to pick this topic.
+ We have covered system design and drills we have covered, so I'm working prototype related
+ to model serving domain.
+ We have also covered some AI engine tool and wealth-building plan.
+ Today I'm going to talk about it like a pre-ivial company lifecycle, and I want to do some
+ simulations across it.
+ So imagine that, I mean, helping an AI, what am I real will be and how I'm going to adapt
+ it towards the company growth, and how do I apply an exit plan?
+ If something goes wrong, like for example, if it's a whooper, or even leaps, which fails
+ at IPL.
+ Okay, so I'm going with state of breaks, I'm going with the opening AI, so imagine joining
+ open AI, how would you know that, how would you pick, put your own open AI, so in 2022,
+ there's a bigger recession, right after a big tech recession, and at the end of 2022,
+ there's a big charge EBT model dropped out, and it was like bomb to attack, everybody
+ was shocked about how AI can achieve with, for the first time people start to recognize
+ how I can really make a human compatible output, it's generated AI, so people start to realize
+ that.
+ At that point, this is an early signal, and there are some early taste, early benchmark,
+ so you might start to read it from the news, so, but you have a stable job, you would not
+ be able to, you wouldn't definitely not make this move, and you don't see the market
+ adoption, in 2023, 2023, there are personalized intelligence, there's a $20 per month subscription
+ model and plus a pro model released, there are stars to have market evaluation, there
+ are series of investment around, and evaluation starts rich above 10 billion, and it still
+ keeps on going, so, above 10 billion, you start to realize, you should start to watch
+ listed, right?
+ And now, at that time, depending on what your role is, I had 2023, I mean, I'm actively
+ looking to jump, at that time the market is freezing, so at that time, the companies are
+ looking for, so only I must be really picky at the time, I must be looking for high valuable
+ rare to me, at that time, I only have Amazon on my belt, I'm probably my, yeah, that wasn't
+ enough, so I should push for my promotion as the E6, yeah, I don't have enough labor
+ at that point, and I don't have enough to have a good equity position at that time, so,
+ in order to be market placed ready, you need to have your lover, so first of all, you need
+ to have your lover, you need to have your strong market fit, you need to understand it,
+ you need to have mutual understanding, and secondly, you need to be a player, you need
+ to be a patient player in the market, you need to be a patient player in a tank, you
+ can not guess out, you need to know your move, you need to want a card to prove, you need
+ to know, you just need to be patient, alright, so I would say there are two stages in the
+ pre-IPO stage first, stay tuned, understand the market move, understand your mutual feet,
+ second stage beauty or lover, beauty or lover, have your prestige company on their belt,
+ and then have your network connections in the early stage, in the early stage, right,
+ and plan your position, you better have fun connection at that stage, you better have
+ some connection at that time, alright, so now this is about the two stages, which I should
+ work for about another one or two years to achieve there, so having met on a med belt,
+ moving towards stuff engineer at a meda,
+ okay, that's my play, next, at this stage you start to have a few companies, in mind,
+ there are some pre-IPO companies, I think there might be a stage that would be just
+ a hang there, so because for, you only want to have an offer that would make you move,
+ you don't want to just move, because of pre-IPO, yeah, the move conditions, you better have
+ some companies, you better jump for high position or you jump into the pre-IPO companies, at
+ a early stage, right, so I would say you should keep your marketplace skills ready,
+ and if you really decide to jump, you better have some targeted companies in the plan,
+ so this is for the third part, for the third part, I would call it a, for the third part,
+ I would call it a, for the third part, I would call it a move interview stage, no, it's like
+ a move stage, it's a candidate landing stage, yeah, closing out a candidate stage, so at
+ this stage, if you decide, it's time to move, and it will be a period that it will be patiently
+ moving while working, maintaining your current position, and what is ready to jump, if it's
+ not ready, you might stay, and if it's time, you have to move, and you decide it's time
+ to move, you either move to pre-IPO or either move, and if there is no available IP pre-IPO
+ position, then you just jump to a higher position at stable IPO companies, so that's also your
+ plan, so now next stage is, in the fourth stage, you have moved into the companies, now you
+ start adapting, so in order to adapting, usually it moves really fast, you move to, you do need
+ to understand the product market, you need to know what features the company is lacking,
+ you start to propose it, it starts to really scale it, and you get ready to drop it, and
+ get ready to adjust it pretty fast, and this time imagine the company is fast memory, there
+ are some features, it's gonna be one or another, like two acts that grows to the company valuation,
+ so it's, and if you have that, it will be the name on that, so at this time, you need
+ to work a lot with the product, you need to talk with a lot of people you need to work
+ with, they just see, people around you, right, you need to work with them, you need to have
+ them, follow with you, you need to have influence, you start to be really active in engaging
+ with the rich, and be very active with the market, the publicity of the companies and
+ yourself, okay, so we mean, but the start of first thing is run pop, the run pop is you
+ should have something in the belt, you should know how to run pop fast, you should have
+ a plan of quickly master domain space, you quickly extract the amount of model, you quickly
+ be able to do half X, be able to, so I say quickly understand the space, have some run
+ pop drills to hands-on development, establish the manner model, look at the goals, and identify
+ the gap, and look at the system work backwards to understand the system design decisions,
+ and look at what's the service, the product feed, and find a domain where you can become
+ the one, and really establish the improve, and now we just work on the high visibility
+ project, work with the right people, okay, now it's inlay a strong foundation, and make
+ people know about you, on the early stage, so the trick is not just to work more hours,
+ the trick is you need to be able to figure out what's the most important modern act,
+ have a valuable work, spend time on wrapping up, polish it up your work, spend some extra
+ on polishing it up, and wrap it up, next is, you start to engage with the area where you
+ are, you see a big gap, it's your major ROI, and now you talk with a lot of people, you
+ start to get your name circulated, now you have your XPTs, now you have a group of people
+ who work really fast, so next is time to get people around you, and now you also, you
+ start to move on the team, so you might have a domain that starts really cranking, you might
+ have a domain that starts cranking, you start to have a user, you know, you stand a business
+ metric, how it justifies what the gains that you have, you might have some experimenter
+ platform, and to demonstrate that your gain is directly impacting the business metrics,
+ and you want to scale the systems, you want to propose new ideas, and next is, you want
+ to fight really hard to be the domain that you own the system behaviors, how do you own,
+ so you need to team up, next time, at that time you need to team up, you need to team
+ up with some peer folks, like from other departments, you want to team up with, inside, who really
+ appreciate your work, who really values your opinions, you want to show them how to get
+ things down right, so for the decision articulation, it has to be really pro, for decision articulation,
+ it has to be really pro, and next, for one, is business decision articulation, second
+ for Aug, for Aug, for Aug, for Aug, for Aug, for the people growth, you need to influence
+ others on the business decisions, second you need to be ready to review their work, you
+ need to have some best practices, that's going to help with others, you want to improve them,
+ you better track what people are working on and see how you can help them grow, how you
+ can help them grow, so you need to establish a strong position in articulating an organization,
+ articulate an organization, and second you need to be the one, you need to team up with
+ other peers, and you need to have the highest impact, you make the profit to the companies,
+ and you have people follow you, and you have trust from others, so you are very much like
+ a glue layer, you glue up, you glue up business, you glue up technology, you glue up peers,
+ for demanding you glue up the management for organization and how are you building and
+ organize some people around you to really help them grow their skills and engineer, so you
+ need to be a glue layer at that point, for sure, but it's also going to be standardized,
+ but this is dynamic, because technology is not going to be the same, it's going to be
+ pretty much fixed, but what decision to make, what people to work with, how to work with
+ it's dynamic, so that's a fun part, but you need to have a strong leverage, so yeah, be
+ patient and play the cards, and it will be a dynamic process, yeah, okay, so now it seems
+ kept going well, now you establish yourself as a further, and you want to scale your impact
+ by establishing a shaped layer and delegate it, you become a really strong IC, you have
+ a very genius, people working around you, so what's next, can you really become a distinguished
+ engineer, maybe not, at that time I've probably not got a wide switch to a director at a point,
+ my decision articulation, what business you must be to justify, I'm likely to become a
+ director at a point, so once I become a director, my people communication, my document tracking,
+ my presentation, my organization building skills is going to be more important, so with
+ all that I said, now it's time for, okay, now this is a successful IPO, next is when
+ to exit, you have a good IPO, you have a good IPO around, next is you want to have your,
+ you have a good IPO around, next is you want to have your, like, you have a good IPO around,
+ next is you want to have a good IPO, next is you want to have a good IPO, next is you
+ want to have a good IPO around, you might want to keep looking, whether you are growing,
+ the valuation might be flat, and then you might just be a medical engineer, and in there,
+ it's a few years, you are ready to for jump, and you want to jump for a director, jump
+ for a IC, right, so I would say in one or two IPOs, I must be, becomes a principal engineer
+ or a director, yeah, that's my gameplay, in one or two months, I didn't want to do jumps,
+ so the first jumps, I may just have a good, next jump for evaluation, another valuation,
+ which could be great, which could not, this jump for the hype, but I don't want to change
+ domains, I want to become the one who, well, in charge of the model servings, look at intelligence
+ layers and be the many, and yeah, building for to power it, and articulate my decisions
+ around it, and find the opportunities to build these layers, find opportunities to build
+ these layers, and you will become the one, it's like you know, this is important, but
+ how to do it is also a strategy play, it's like not only strategy, but also need to amplify
+ the impact, yeah, okay, so now next is, you have downwinds, the
+ buildings, yeah, downwind the system buildings, yeah, so that's my strategy play, and what
+ about, what about a, so what do we need for the systems, for the systems it needs continuously
+ of information feeding, as need continuously of like, pause that you need to focus on,
+ like some strategies, as are some like rampups, and next is you need to establish your rows,
+ you need to have connections, you need, so basically for the systems you need to have
+ for each stage you have different gameplay, where you need to have specific goals to hit,
+ and you need, so you need, first of all you need dependencies, what information you need,
+ and what goals you need to put, and what kind of progress management that's going to support
+ you, there are some information, there are some knowledge pools, there are dependencies,
+ there are dependencies, there are goals you are working towards, there are the outputs
+ you are going to hit, okay, prerequisite, which we call dependency as well, so now, so it's
+ going to be dependencies, goals, and parties, parties you need to knock down, parties you
+ need to knock down, and next is your output, network or resource, so yeah, this is the areas
+ that we want to focus on, so next, this is the domain that we have hit, next is about
+ yeah, let's talk about a failed IPO, let's say imagine I have been worked in Google and
+ established Uber, I have established myself as a company, it has been delaying, this is
+ like an Instacart, there's a pretty late IPO in the end, eventually it takes, it's supposed
+ to be one or two years, but it's like, there's a huge time cost, like say, delay it up to
+ three years, and what should I do, should I continue to stay there, or should I, should
+ I jump, this is my decision-making book, should I, should I stay there, or should I
+ jump, this is like a trigger point, I should continuously have an assessment book, why
+ should I jump, if I have a stable income, if I have a, but it's just a many call pay,
+ when I don't have a gross, and those IPO just get delayed, I have some paper money, can
+ I stay, or should I jump, should I just want to do a variation of your projection, like
+ say some for lowercase, what it would be, for highcase, it would be the price market,
+ and you wanted to assess it, if it's market domain gets really become too gloomy, then
+ you will consider jump, yeah so you need continuous assessment of the environment, of
+ the business fit, market fit, and market share, if it's not growing as, if staggered, if the
+ gross rate staggered, it means company staggered, then it will staggered, then, and there is
+ no breaks taking, break through, companies now it's going to be pulling a move, so you
+ need to continue to assess the market gross, and you need to look at the candidate, and
+ when to move, you don't want to move, once a lot of people are jumping, you lose your
+ average, right, if you want to move, you better move early before the market really starts
+ to crack, right, how do you realize the crack before the market realize the crack, you don't
+ want to lose your average, so I feel like if the IPO is working, then you're just double
+ down, and build it up your equities, and establish your director roles next, is the
+ IPO is not working, you better jump before the market releases it, you need to look at
+ some internal results on market starting renewals.

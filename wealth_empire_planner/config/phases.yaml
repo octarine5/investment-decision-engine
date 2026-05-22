@@ -1,0 +1,44 @@
+lean_fire:
+  description: "Foundation building - job security, basic investments, primary home"
+  risk_level: moderate
+  focus_areas:
+    - job_performance
+    - stock_rebalancing
+    - tax_optimization
+    - primary_home_search
+  agents:
+    - stock_tracker
+    - readiness_tracker
+    - cost_manager
+    - tax_optimizer
+    - time_manager
+
+fat_fire:
+  description: "Aggressive scaling - career domination, real estate empire, pre-IPO"
+  risk_level: high
+  focus_areas:
+    - career_domination
+    - house_hacking_10x
+    - preipo_search
+    - portfolio_growth
+  agents:
+    - stock_tracker
+    - real_estate_tracker
+    - preipo_tracker
+    - readiness_tracker
+    - scaling_agent
+    - cost_manager
+    - funding_manager
+    - network_manager
+
+ultimate_fire:
+  description: "Empire building - enterprise creation, sector dominance, generational wealth"
+  risk_level: ultra_high
+  focus_areas:
+    - preipo_positioning
+    - enterprise_building
+    - sector_dominance
+    - network_expansion
+    - ultra_high_risk_plays
+  agents:
+    - all

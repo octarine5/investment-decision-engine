@@ -1,0 +1,13 @@
+scenario,signal,weight,status,notes
+bull,category_acceleration,8,yellow,AI ETF -3.0% / Software ETF +3.1% (30d). AI trend: flat
+bull,customer_pull,9,red,"NASDAQ -4.1% (30d), trend: flat"
+bull,leadership_stability,7,red,"VIX at 27.1 (market fear gauge: <16 calm, 16-25 elevated, >25 fearful)"
+bull,efficient_growth,8,red,"AI comps avg -3.6% (30d). Best: PLTR +12.5%, Worst: MDB -17.9%"
+base,execution_rhythm,9,yellow,"S&P 500 annualized vol 18.3%, 30d change -4.2%"
+base,resource_access,8,yellow,"ARKK (VC proxy) -3.8% (30d), trend: down"
+base,promotion_visibility,7,green,Cloud ETF (WCLD) +8.3% (30d)
+base,scope_expansion,8,red,Software ETF (IGV) -24.1% (60d) — expanding multiples favor scope growth
+bear,hiring_freeze,9,yellow,"10Y yield 4.38%, ARKK 60d -16.4%. High rates + falling growth = freeze risk"
+bear,layering_risk,8,unknown,Manual signal — requires internal company intel. Update via observer.py --market -i
+bear,equity_timeline_slip,9,yellow,"IPO ETF 30d -3.4%, 60d -11.6%. Weak IPO market = timeline slip risk"
+bear,strategy_instability,10,yellow,"S&P 500 60d -5.3%, trend: flat. Sharp drawdowns cause strategy pivots"

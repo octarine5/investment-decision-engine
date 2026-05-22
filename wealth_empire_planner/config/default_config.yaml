@@ -1,0 +1,34 @@
+user_profile:
+  income_target: 500000
+  cost_target: 200000
+  current_phase: lean_fire
+  risk_tolerance: moderate
+  family_size: 2
+
+wealth_targets:
+  lean_fire: 2000000
+  fat_fire: 20000000
+  ultimate_fire: 100000000
+
+stock_config:
+  index_funds: ["SPY", "QQQ"]
+  growth_targets: ["NVDA", "GOOGL", "MSFT", "AMZN"]
+  rebalance_frequency_days: 90
+  dca_frequency: monthly
+  cut_loss_threshold: -0.15
+
+real_estate_config:
+  target_properties_lean: 1
+  target_properties_fat: 10
+  markets: []
+  use_llc: true
+
+preipo_config:
+  max_positions: 5
+  target_hold_years: 5
+  risk_allocation_pct: 10
+
+career_config:
+  target_role: senior_staff
+  job_hunt_frequency_months: 6
+  skill_review_frequency_months: 3

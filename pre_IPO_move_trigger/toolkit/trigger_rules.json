@@ -1,0 +1,48 @@
+{
+  "decision_thresholds": {
+    "join_aggressively": 82,
+    "join_carefully": 68,
+    "wait_and_watch": 55
+  },
+  "progress_thresholds": {
+    "on_track": 75,
+    "at_risk": 55
+  },
+  "alerts": [
+    {
+      "name": "manager_risk",
+      "source": "decision_scorecard",
+      "criterion": "manager_quality",
+      "trigger_below": 3,
+      "message": "Manager quality is below threshold. Promotion and protection risk is elevated."
+    },
+    {
+      "name": "promotion_path_risk",
+      "source": "decision_scorecard",
+      "criterion": "promotion_path",
+      "trigger_below": 3,
+      "message": "Promotion path credibility is weak. High IC to director path may be narrative only."
+    },
+    {
+      "name": "equity_timeline_slip",
+      "source": "market_scenarios",
+      "criterion": "equity_timeline_slip",
+      "trigger_status": "red",
+      "message": "Liquidity timeline risk increased materially. Re-evaluate upside case and compensation floor."
+    },
+    {
+      "name": "strategy_instability",
+      "source": "market_scenarios",
+      "criterion": "strategy_instability",
+      "trigger_status": "red",
+      "message": "Strategy instability is high. Scope and output durability are threatened."
+    },
+    {
+      "name": "ninety_day_risk",
+      "source": "progress_scorecard",
+      "criterion": "director_signal",
+      "trigger_below": 3,
+      "message": "Director signal remains weak after onboarding. Consider role redesign or exit planning."
+    }
+  ]
+}

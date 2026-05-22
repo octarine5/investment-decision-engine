@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wealth Empire Planner</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Top Nav -->
+  <header class="topbar">
+    <h1>Wealth Empire Planner</h1>
+    <div class="nav-links">
+      <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="nav-btn" data-tab="market">Market</button>
+      <button class="nav-btn" data-tab="portfolio">Portfolio</button>
+      <button class="nav-btn" data-tab="analysis">Analysis</button>
+      <button class="nav-btn" data-tab="tracking">Tracking</button>
+      <button class="nav-btn" data-tab="financials">Financials</button>
+      <button class="nav-btn" data-tab="tax">Tax</button>
+      <button class="nav-btn" data-tab="schedules">Schedules</button>
+      <button class="nav-btn" data-tab="actions">Actions <span id="action-badge" class="badge hidden">0</span></button>
+      <button class="nav-btn" data-tab="notifications">Notifications <span id="notif-badge" class="badge hidden">0</span></button>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- ============ DASHBOARD ============ -->
+    <section id="tab-dashboard" class="tab-content active">
+      <div class="section-header">
+        <h2>Dashboard</h2>
+        <button class="btn btn-primary" onclick="loadDashboard()">Refresh</button>
+      </div>
+      <div class="grid grid-4" id="dashboard-cards"></div>
+      <div class="grid grid-2" style="margin-top:1.5rem">
+        <div class="card" id="portfolio-summary-card">
+          <h3>Portfolio</h3>
+          <div id="portfolio-summary">Loading...</div>
+        </div>
+        <div class="card" id="income-summary-card">
+          <h3>Income & Savings</h3>
+          <div id="income-summary">Loading...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARKET ============ -->
+    <section id="tab-market" class="tab-content">
+      <div class="section-header">
+        <h2>Market Data</h2>
+        <button class="btn btn-primary" onclick="syncMarket()">Sync Live Data</button>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Stock Prices</h3>
+          <table id="prices-table"><tbody></tbody></table>
+        </div>
+        <div class="card">
+          <h3>Indicators</h3>
+          <table id="indicators-table"><tbody></tbody></table>
+        </div>
+        <div class="card">
+          <h3>Mortgage Rates</h3>
+          <div id="mortgage-info">Click Sync</div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1.5rem">
+        <h3>Sector Performance</h3>
+        <table id="sectors-table">
+          <thead><tr><th>Sector</th><th>1D</th><th>1M</th><th>YTD</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-top:1.5rem">
+        <h3>Moving Averages</h3>
+        <div class="inline-form">
+          <input type="text" id="ma-ticker" placeholder="NVDA" value="NVDA">
+          <button class="btn btn-primary" onclick="loadMovingAverages()">Get MA</button>
+        </div>
+        <div id="ma-result"></div>
+      </div>
+    </section>
+
+    <!-- ============ PORTFOLIO ============ -->
+    <section id="tab-portfolio" class="tab-content">
+      <div class="section-header">
+        <h2>Portfolio</h2>
+        <button class="btn btn-primary" onclick="loadPortfolio()">Refresh</button>
+      </div>
+      <div class="card">
+        <h3>Add Holding</h3>
+        <div class="inline-form">
+          <input type="text" id="add-ticker" placeholder="AAPL">
+          <input type="number" id="add-shares" placeholder="Shares" step="0.01">
+          <input type="number" id="add-cost" placeholder="Cost/share" step="0.01">
+          <select id="add-account">
+            <option value="taxable">Taxable</option>
+            <option value="ira">IRA</option>
+            <option value="roth">Roth</option>
+            <option value="401k">401k</option>
+          </select>
+          <button class="btn btn-success" onclick="addHolding()">Add</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Holdings</h3>
+        <div id="portfolio-totals"></div>
+        <table id="portfolio-table">
+          <thead><tr><th>Ticker</th><th>Shares</th><th>Avg Cost</th><th>Current</th><th>Value</th><th>Gain/Loss</th><th>Alloc %</th><th>Account</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ ANALYSIS ============ -->
+    <section id="tab-analysis" class="tab-content">
+      <div class="section-header">
+        <h2>Agent Analysis</h2>
+      </div>
+      <div class="card">
+        <h3>Run Analysis</h3>
+        <p class="muted">Select a FIRE phase and stage to run the full agent analysis pipeline.</p>
+        <div class="grid grid-2" style="margin-top:1rem">
+          <div>
+            <label>FIRE Phase</label>
+            <div class="phase-buttons">
+              <button class="btn phase-btn selected" data-phase="lean" onclick="selectPhase(this)">
+                <span class="phase-icon">L</span> Lean FIRE
+                <small>$2M target</small>
+              </button>
+              <button class="btn phase-btn" data-phase="fat" onclick="selectPhase(this)">
+                <span class="phase-icon">F</span> Fat FIRE
+                <small>$20M target</small>
+              </button>
+              <button class="btn phase-btn" data-phase="ultimate" onclick="selectPhase(this)">
+                <span class="phase-icon">U</span> Ultimate FIRE
+                <small>$100M target</small>
+              </button>
+            </div>
+          </div>
+          <div>
+            <label>Pipeline Stage</label>
+            <div class="stage-buttons">
+              <button class="btn stage-btn selected" data-stage="prep" onclick="selectStage(this)">Prep</button>
+              <button class="btn stage-btn" data-stage="funding" onclick="selectStage(this)">Funding</button>
+              <button class="btn stage-btn" data-stage="strategy" onclick="selectStage(this)">Strategy</button>
+              <button class="btn stage-btn" data-stage="investment" onclick="selectStage(this)">Investment</button>
+              <button class="btn stage-btn" data-stage="rebalancing" onclick="selectStage(this)">Rebalancing</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg" onclick="runAnalysis()" style="margin-top:1.5rem" id="analyze-btn">
+          Run Analysis
+        </button>
+      </div>
+      <div id="analysis-results" style="margin-top:1.5rem"></div>
+    </section>
+
+    <!-- ============ TRACKING ============ -->
+    <section id="tab-tracking" class="tab-content">
+      <div class="section-header">
+        <h2>Asset Tracking</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card tracker-card">
+          <h3>Stocks</h3>
+          <p class="muted">Growth stocks, DCA, index tracking, cut-loss alerts</p>
+          <button class="btn btn-primary" onclick="trackAsset('stocks')">Track Stocks</button>
+          <div class="tracker-results" id="track-stocks"></div>
+        </div>
+        <div class="card tracker-card">
+          <h3>Real Estate</h3>
+          <p class="muted">Properties, mortgage, house hacking, LLC</p>
+          <button class="btn btn-primary" onclick="trackAsset('real-estate')">Track Real Estate</button>
+          <div class="tracker-results" id="track-real-estate"></div>
+        </div>
+        <div class="card tracker-card">
+          <h3>Pre-IPO</h3>
+          <p class="muted">Pre-IPO candidates, startup evaluation</p>
+          <button class="btn btn-primary" onclick="trackAsset('preipo')">Track Pre-IPO</button>
+          <div class="tracker-results" id="track-preipo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINANCIALS ============ -->
+    <section id="tab-financials" class="tab-content">
+      <div class="section-header">
+        <h2>Financials</h2>
+        <button class="btn btn-primary" onclick="loadFinancials()">Refresh</button>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Update Income & Expenses</h3>
+          <div class="form-group">
+            <label>Monthly Gross Income</label>
+            <input type="number" id="fin-gross" step="100">
+          </div>
+          <div class="form-group">
+            <label>Monthly Net Income</label>
+            <input type="number" id="fin-net" step="100">
+          </div>
+          <div class="form-group">
+            <label>Monthly Expenses</label>
+            <input type="number" id="fin-expenses" step="100">
+          </div>
+          <div class="form-group">
+            <label>Monthly Passive Income</label>
+            <input type="number" id="fin-passive" step="100">
+          </div>
+          <div class="form-group">
+            <label>Filing Status</label>
+            <select id="fin-filing">
+              <option value="married_filing_jointly">Married Filing Jointly</option>
+              <option value="single">Single</option>
+              <option value="head_of_household">Head of Household</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>State</label>
+            <input type="text" id="fin-state" placeholder="CA" maxlength="2">
+          </div>
+          <button class="btn btn-success" onclick="updateFinancials()">Save</button>
+          <button class="btn btn-secondary" onclick="takeSnapshot()" style="margin-left:.5rem">Take Snapshot</button>
+        </div>
+        <div class="card">
+          <h3>Net Worth Summary</h3>
+          <div id="net-worth-summary">Loading...</div>
+          <h3 style="margin-top:1.5rem">Snapshots</h3>
+          <div id="snapshots-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAX ============ -->
+    <section id="tab-tax" class="tab-content">
+      <div class="section-header">
+        <h2>Tax Optimization</h2>
+        <button class="btn btn-primary" onclick="loadTax()">Refresh</button>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Contribution Limits (2025)</h3>
+          <div id="contrib-limits">Loading...</div>
+        </div>
+        <div class="card">
+          <h3>Capital Gains Rates</h3>
+          <div id="cg-rates">Loading...</div>
+        </div>
+        <div class="card">
+          <h3>Tax Info</h3>
+          <div id="tax-info">Loading...</div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ SCHEDULES ============ -->
+    <section id="tab-schedules" class="tab-content">
+      <div class="section-header">
+        <h2>Scheduled Jobs</h2>
+        <div style="display:flex;gap:.5rem">
+          <span id="scheduler-status" class="tag tag-green">Running</span>
+          <button class="btn btn-primary" onclick="loadSchedules()">Refresh</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Create Schedule</h3>
+        <div class="grid grid-3" style="margin-bottom:1rem">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" id="sched-name" placeholder="Daily Market Check">
+          </div>
+          <div class="form-group">
+            <label>Job Type</label>
+            <select id="sched-type">
+              <option value="full_analysis">Full Analysis</option>
+              <option value="market_sync">Market Sync</option>
+              <option value="portfolio_check">Portfolio Check</option>
+              <option value="rebalance_check">Rebalance Check</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Frequency</label>
+            <select id="sched-freq">
+              <option value="15min">Every 15 min</option>
+              <option value="30min">Every 30 min</option>
+              <option value="hourly">Hourly</option>
+              <option value="4h">Every 4 hours</option>
+              <option value="daily" selected>Daily</option>
+              <option value="weekly">Weekly</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-3" style="margin-bottom:1rem">
+          <div class="form-group">
+            <label>Phase</label>
+            <select id="sched-phase">
+              <option value="lean">Lean FIRE</option>
+              <option value="fat">Fat FIRE</option>
+              <option value="ultimate">Ultimate FIRE</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Stage</label>
+            <select id="sched-stage">
+              <option value="prep">Prep</option>
+              <option value="funding">Funding</option>
+              <option value="strategy">Strategy</option>
+              <option value="investment">Investment</option>
+              <option value="rebalancing">Rebalancing</option>
+            </select>
+          </div>
+          <div class="form-group" style="display:flex;flex-direction:column;gap:.4rem;padding-top:1.4rem">
+            <label><input type="checkbox" id="sched-notify-alerts" checked> Notify on alerts</label>
+            <label><input type="checkbox" id="sched-notify-recs"> Notify on recommendations</label>
+            <label><input type="checkbox" id="sched-gen-actions" checked> Generate action items</label>
+          </div>
+        </div>
+        <button class="btn btn-success" onclick="createSchedule()">Create Schedule</button>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Active Schedules</h3>
+        <table id="schedules-table">
+          <thead><tr><th>Name</th><th>Type</th><th>Freq</th><th>Phase</th><th>Last Run</th><th>Next Run</th><th>Runs</th><th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Run History</h3>
+        <div id="schedule-history"></div>
+      </div>
+    </section>
+
+    <!-- ============ ACTIONS ============ -->
+    <section id="tab-actions" class="tab-content">
+      <div class="section-header">
+        <h2>Action Items</h2>
+        <div style="display:flex;gap:.5rem">
+          <button class="btn btn-primary" onclick="generateActions()">Generate from Analysis</button>
+          <button class="btn btn-secondary" onclick="clearCompletedActions()">Clear Completed</button>
+          <button class="btn btn-primary" onclick="loadActions()">Refresh</button>
+        </div>
+      </div>
+      <div class="grid grid-4" id="action-summary-cards"></div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Suggested Next Actions</h3>
+        <div id="next-actions"></div>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <div style="display:flex;gap:.5rem;margin-bottom:1rem">
+          <h3 style="margin:0">All Action Items</h3>
+          <select id="action-filter-status" onchange="loadActions()" style="width:auto">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+          <select id="action-filter-cat" onchange="loadActions()" style="width:auto">
+            <option value="">All Categories</option>
+            <option value="stock">Stock</option>
+            <option value="real_estate">Real Estate</option>
+            <option value="career">Career</option>
+            <option value="tax">Tax</option>
+            <option value="rebalance">Rebalance</option>
+            <option value="risk">Risk</option>
+            <option value="funding">Funding</option>
+            <option value="general">General</option>
+          </select>
+        </div>
+        <div id="actions-list"></div>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Add Manual Action</h3>
+        <div class="grid grid-4">
+          <div class="form-group"><label>Title</label><input type="text" id="action-title" placeholder="Research NVDA earnings"></div>
+          <div class="form-group"><label>Category</label>
+            <select id="action-cat"><option value="stock">Stock</option><option value="real_estate">Real Estate</option><option value="career">Career</option><option value="tax">Tax</option><option value="rebalance">Rebalance</option><option value="general" selected>General</option></select>
+          </div>
+          <div class="form-group"><label>Priority</label>
+            <select id="action-pri"><option value="critical">Critical</option><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select>
+          </div>
+          <div class="form-group"><label>Due Date</label><input type="date" id="action-due"></div>
+        </div>
+        <button class="btn btn-success" onclick="createAction()">Add Action</button>
+      </div>
+    </section>
+
+    <!-- ============ NOTIFICATIONS ============ -->
+    <section id="tab-notifications" class="tab-content">
+      <div class="section-header">
+        <h2>Notifications</h2>
+        <div style="display:flex;gap:.5rem">
+          <button class="btn btn-secondary" onclick="markAllRead()">Mark All Read</button>
+          <button class="btn btn-secondary" onclick="testNotification()">Test Notification</button>
+          <button class="btn btn-primary" onclick="loadNotifications()">Refresh</button>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div>
+          <div class="card">
+            <h3>Notification Center (<span id="unread-count">0</span> unread)</h3>
+            <div style="margin-bottom:.75rem">
+              <label><input type="checkbox" id="notif-unread-filter" onchange="loadNotifications()"> Unread only</label>
+            </div>
+            <div id="notifications-list"></div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h3>Notification Settings</h3>
+            <div class="form-group"><label><input type="checkbox" id="cfg-desktop" checked> Desktop Notifications (macOS)</label></div>
+            <div class="form-group"><label><input type="checkbox" id="cfg-inapp" checked> In-App Notifications</label></div>
+            <div class="form-group"><label><input type="checkbox" id="cfg-email"> Email Notifications</label></div>
+            <div id="email-settings" style="display:none;padding-left:1.5rem">
+              <div class="form-group"><label>SMTP Host</label><input type="text" id="cfg-smtp-host" placeholder="smtp.gmail.com"></div>
+              <div class="form-group"><label>SMTP Port</label><input type="number" id="cfg-smtp-port" value="587"></div>
+              <div class="form-group"><label>SMTP User</label><input type="text" id="cfg-smtp-user"></div>
+              <div class="form-group"><label>Email To</label><input type="text" id="cfg-email-to" placeholder="you@gmail.com"></div>
+              <div class="form-group"><label>Email From</label><input type="text" id="cfg-email-from"></div>
+            </div>
+            <div class="form-group"><label><input type="checkbox" id="cfg-webhook"> Webhook (Slack/Discord)</label></div>
+            <div id="webhook-settings" style="display:none;padding-left:1.5rem">
+              <div class="form-group"><label>Webhook URL</label><input type="text" id="cfg-webhook-url" placeholder="https://hooks.slack.com/..."></div>
+            </div>
+            <div class="form-group"><label>Quiet Hours</label>
+              <div class="inline-form"><input type="number" id="cfg-quiet-start" value="22" style="width:60px" min="0" max="23"><span>to</span><input type="number" id="cfg-quiet-end" value="7" style="width:60px" min="0" max="23"></div>
+            </div>
+            <div class="form-group"><label>Min Priority for Push</label>
+              <select id="cfg-min-priority"><option value="low">Low</option><option value="normal" selected>Normal</option><option value="high">High</option><option value="critical">Critical</option></select>
+            </div>
+            <button class="btn btn-success" onclick="saveNotifConfig()">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

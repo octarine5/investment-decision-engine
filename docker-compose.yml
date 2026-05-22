@@ -1,0 +1,60 @@
+version: "3.9"
+
+# One-host local stack: investment-decision-engine + Prometheus + Grafana.
+# Usage:
+#   docker compose up --build         # start
+#   docker compose logs -f investment-decision-engine
+#   open http://localhost:9001/docs   # API
+#   open http://localhost:9090        # Prometheus
+#   open http://localhost:3000        # Grafana (admin / admin)
+
+services:
+  investment-decision-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: investment-decision-engine:local
+    container_name: investment-decision-engine
+    ports:
+      - "9001:9001"
+    environment:
+      LOG_LEVEL: INFO
+      OTEL_SERVICE_NAME: investment-decision-engine
+      PROMETHEUS_MULTIPROC_DIR: /tmp
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9001/health"]
+      interval: 10s
+      timeout: 2s
+      retries: 3
+      start_period: 10s
+
+  prometheus:
+    image: prom/prometheus:v2.55.0
+    container_name: investment-decision-engine-prometheus
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - investment-decision-engine
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: investment-decision-engine-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./monitoring/grafana:/etc/grafana/provisioning/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  grafana-data:

@@ -1,0 +1,105 @@
+# 2026 Federal Tax Data
+# NOTE: Many TCJA provisions are set to expire after 2025. These brackets
+# reflect projected 2026 values IF TCJA provisions are extended/made permanent.
+# If TCJA sunsets, rates revert to pre-2018 levels. Update when IRS publishes
+# final 2026 figures (typically in late 2025).
+
+federal_brackets:
+  single:
+    - {min: 0, max: 12200, rate: 0.10}
+    - {min: 12200, max: 49550, rate: 0.12}
+    - {min: 49550, max: 105700, rate: 0.22}
+    - {min: 105700, max: 201750, rate: 0.24}
+    - {min: 201750, max: 256250, rate: 0.32}
+    - {min: 256250, max: 640700, rate: 0.35}
+    - {min: 640700, max: 999999999, rate: 0.37}
+
+  married_filing_jointly:
+    - {min: 0, max: 24400, rate: 0.10}
+    - {min: 24400, max: 99100, rate: 0.12}
+    - {min: 99100, max: 211400, rate: 0.22}
+    - {min: 211400, max: 403500, rate: 0.24}
+    - {min: 403500, max: 512550, rate: 0.32}
+    - {min: 512550, max: 768450, rate: 0.35}
+    - {min: 768450, max: 999999999, rate: 0.37}
+
+  married_filing_separately:
+    - {min: 0, max: 12200, rate: 0.10}
+    - {min: 12200, max: 49550, rate: 0.12}
+    - {min: 49550, max: 105700, rate: 0.22}
+    - {min: 105700, max: 201750, rate: 0.24}
+    - {min: 201750, max: 256250, rate: 0.32}
+    - {min: 256250, max: 384225, rate: 0.35}
+    - {min: 384225, max: 999999999, rate: 0.37}
+
+  head_of_household:
+    - {min: 0, max: 17400, rate: 0.10}
+    - {min: 17400, max: 66300, rate: 0.12}
+    - {min: 66300, max: 105700, rate: 0.22}
+    - {min: 105700, max: 201750, rate: 0.24}
+    - {min: 201750, max: 256250, rate: 0.32}
+    - {min: 256250, max: 640700, rate: 0.35}
+    - {min: 640700, max: 999999999, rate: 0.37}
+
+standard_deduction:
+  single: 15350
+  married_filing_jointly: 30700
+  married_filing_separately: 15350
+  head_of_household: 23000
+
+contribution_limits:
+  401k: 24000
+  401k_catch_up_50_plus: 7500
+  401k_catch_up_60_63: 11250
+  401k_total_employer: 71500
+  ira: 7000
+  ira_catch_up_50_plus: 1000
+  roth_ira: 7000
+  roth_ira_income_limit_single: 169000
+  roth_ira_income_limit_mfj: 252000
+  hsa_individual: 4400
+  hsa_family: 8750
+  hsa_catch_up_55_plus: 1000
+  529_annual_gift_exclusion: 19000
+  mega_backdoor_roth_total: 71500
+
+capital_gains:
+  long_term:
+    single:
+      - {min: 0, max: 49500, rate: 0.0}
+      - {min: 49500, max: 545450, rate: 0.15}
+      - {min: 545450, max: 999999999, rate: 0.20}
+    married_filing_jointly:
+      - {min: 0, max: 99000, rate: 0.0}
+      - {min: 99000, max: 614050, rate: 0.15}
+      - {min: 614050, max: 999999999, rate: 0.20}
+    married_filing_separately:
+      - {min: 0, max: 49500, rate: 0.0}
+      - {min: 49500, max: 307025, rate: 0.15}
+      - {min: 307025, max: 999999999, rate: 0.20}
+    head_of_household:
+      - {min: 0, max: 66250, rate: 0.0}
+      - {min: 66250, max: 579650, rate: 0.15}
+      - {min: 579650, max: 999999999, rate: 0.20}
+
+  niit_rate: 0.038
+  niit_thresholds:
+    single: 200000
+    married_filing_jointly: 250000
+    married_filing_separately: 125000
+    head_of_household: 200000
+
+  loss_deduction_cap: 3000
+
+section_121_exclusion:
+  single: 250000
+  married_filing_jointly: 500000
+
+amt:
+  exemption_single: 90100
+  exemption_mfj: 140100
+  rate_26_pct_threshold: 253900
+
+estate_tax:
+  exemption: 14310000
+  top_rate: 0.40
